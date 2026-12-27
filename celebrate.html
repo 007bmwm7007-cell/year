@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом, семья!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #071b35, #123e68, #071b35);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Снег */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Главная страница */
+main {
+    padding: 70px 20px;
+}
+
+.hero {
+    max-width: 850px;
+    min-height: 260px;
+    margin: 0 auto 45px;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: #e7f4ff;
+    color: #123e68;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.07);
+    background: white;
+}
+
+/* Три карточки */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 190px;
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 18px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.25);
+}
+
+/* Страницы поздравлений */
+.page {
+    display: none;
+    max-width: 850px;
+    min-height: 300px;
+    margin: 60px auto;
+    padding: 35px 20px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.page.active {
+    display: block;
+}
+
+.page h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.back {
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 35px 15px;
+    }
+
+    .card {
+        width: 140px;
+        height: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main id="home">
+
+    <section class="hero">
+        <h1>❄ С Новым годом, семья! ❄</h1>
+        <button onclick="showGreeting()">
+            Открыть поздравление
+        </button>
+        <p id="greeting" style="display:none; font-size:18px;">
+            Пусть новый год принесёт счастье,
+            радость, здоровье и много прекрасных моментов!
+        </p>
+    </section>
+
+    <section class="cards">
+        <div class="card" onclick="openPage('mom')">
+            Маме
+        </div>
+
+        <div class="card" onclick="openPage('dad')">
+            Папе
+        </div>
+
+        <div class="card" onclick="openPage('kira')">
+            Кире
+        </div>
+    </section>
+
+</main>
+
+<!-- Страница мамы -->
+<section class="page" id="mom">
+    <h1>Маме</h1>
+
+    <h1>Ваза - потрясающая вещь, а ты как думаешь?</h1>
+
+    <button class="back" onclick="goHome()">← Назад</button>
+</section>
+
+<!-- Страница папы -->
+<section class="page" id="dad">
+    <h1>Папе</h1>
+
+    <h1>Маяк освещает все вокруг, но тебе он поможет в другом</h1>
+
+    <button class="back" onclick="goHome()">← Назад</button>
+</section>
+
+<!-- Страница Киры -->
+<section class="page" id="kira">
+    <h1>Кире</h1>
+
+    <h1>Посмотри в своем ящике, может найдешь что-нибудь?</h1>
+
+    <button class="back" onclick="goHome()">← Назад</button>
+</section>
+
+<script>
+// Создание падающего снега
+for (let i = 0; i < 90; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 15) + "px";
+    snow.style.opacity = Math.random();
+    snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+    snow.style.animationDelay = Math.random() * -15 + "s";
+
+    document.body.appendChild(snow);
+}
+
+// Поздравление
+function showGreeting() {
+    document.getElementById("greeting").style.display = "block";
+}
+
+// Переход на страницу
+function openPage(id) {
+    document.getElementById("home").style.display = "none";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+// Возврат домой
+function goHome() {
+    document.getElementById("home").style.display = "block";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+}
+</script>
+
+</body>
+</html>
